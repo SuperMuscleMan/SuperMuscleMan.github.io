@@ -1,0 +1,4 @@
+title: 折腾笔记
+lang: zh-CN
+markdown: kramdown
+exclude: [README.md]

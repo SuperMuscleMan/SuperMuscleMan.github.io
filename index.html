@@ -1,1 +1,28 @@
-hello world
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>折腾笔记 · 实验时间线</title><meta name="description" content="记录技术探索、DIY 与可复现的实验。">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<header class="header"><div class="wrap bar"><a href="#/" class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="currentColor"/><path d="M9 19l4-8 3 6 2-4h3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>折腾笔记</a><nav aria-label="主导航"><a href="#/" data-nav="/">首页</a><a href="#/archive" data-nav="/archive">归档</a><a href="#/about" data-nav="/about">关于</a><button id="searchToggle" aria-label="搜索文章" title="搜索文章"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="5.8"/><path d="m15 15 4.3 4.3"/></svg></button></nav></div></header>
+<main id="main" class="wrap" tabindex="-1"><noscript>打开 JavaScript 后即可切换文章、归档和搜索。</noscript></main>
+<footer class="footer wrap"><span>折腾笔记 <span class="sep">/</span> 实验时间线</span><span>技术探索 · DIY</span></footer>
+<dialog id="search"><form method="dialog"><button aria-label="关闭搜索" title="关闭搜索">×</button></form><h2>搜索笔记</h2><label for="query" class="visually-hidden">关键词</label><input id="query" type="search" placeholder="试试：发动机、排查、DIY" autocomplete="off"><div id="hits" aria-live="polite"></div></dialog>
+<script type="application/json" id="posts">
+{%- assign notes = site.pages | where: "note", true -%}
+[
+{%- for note in notes -%}
+{%- assign body = note.content | markdownify -%}
+{"id":{{ note.slug | jsonify }},"category":{{ note.category | jsonify }},"date":{{ note.note_date | jsonify }},"title":{{ note.title | jsonify }},"summary":{{ note.summary | jsonify }},"icon":{{ note.icon | jsonify }},"body":{{ body | jsonify | replace: '<', '\u003c' }}}
+{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]
+</script>
+<script src="{{ '/app.js' | relative_url }}" defer></script>
+</body></html>
