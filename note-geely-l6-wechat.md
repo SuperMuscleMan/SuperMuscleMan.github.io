@@ -14,7 +14,7 @@ status: "实车研究"
 
 [GitHub Release](https://github.com/SuperMuscleMan/GeelyCarWeChat/releases/tag/v3.0.0-rc3) · [构建源码下载](https://github.com/SuperMuscleMan/GeelyCarWeChat/releases/download/v3.0.0-rc3/GeelyCarWeChat-v3.0.0-rc3-build-source.zip) · [校验清单](https://github.com/SuperMuscleMan/GeelyCarWeChat/releases/download/v3.0.0-rc3/SHA256SUMS.txt) · [Review](https://github.com/SuperMuscleMan/GeelyCarWeChat/releases/download/v3.0.0-rc3/RC3-Review.txt) · [项目源码](https://github.com/SuperMuscleMan/GeelyCarWeChat)
 
-**不提供公开 APK 下载。** 第三方 APK 分发授权未核实。以下指纹用于校验已合法取得的原件，不是下载链接。
+第三方 APK 分发授权未核实。原件信息及校验指纹如下。
 
 - 原件：`wechat_car_L6_V3_RC3.apk`（45,389,477 字节）
 - SHA-256：`49b1e5c840653c99edc272e8c3e7e1b7c9ab7202699b7868090f11a42511c8da`
@@ -202,6 +202,12 @@ APK 进行了 ZIP CRC、DEX 校验与 V1/V2 签名密码学检查。模拟测试
 
 复现顺序：核对固件和输入 APK 指纹 → 只读监听 → 独立语音验证 → 非冲突手势 → 音频资源回归 → 停车验收。不用关闭原车助手、全局按键拦截或伪造零车速规避冲突。
 
-独立项目 [GeelyCarWeChat](https://github.com/SuperMuscleMan/GeelyCarWeChat) 已创建；原始厂商程序、第三方微信及私钥不在公开文章分发。下一步验证 RC3、原车主动语音状态和高优先级音频，研究符合 [CarUxRestrictions](https://developer.android.com/reference/android/car/drivingstate/CarUxRestrictions) 的免手持语音模式。未验证之前保留停车门控。
+独立项目 [GeelyCarWeChat](https://github.com/SuperMuscleMan/GeelyCarWeChat) 已创建；原始厂商程序及私钥不在公开文章分发。下一步验证 RC3、原车主动语音状态和高优先级音频，研究符合 [CarUxRestrictions](https://developer.android.com/reference/android/car/drivingstate/CarUxRestrictions) 的免手持语音模式。未验证之前保留停车门控。
 
 本次实践最重要的思路是把问题拆成可独立验证的实验，不把“收到事件”“调用返回”“业务完成”混为一谈。非冲突手势比强行接管系统语音键更简单，也避免破坏原车功能。
+
+## APK 下载
+
+[下载车载微信 APK（蓝奏云）](https://wwame.lanzoub.com/iRHtF4jkoomj)
+
+提取密码：`etb9`
