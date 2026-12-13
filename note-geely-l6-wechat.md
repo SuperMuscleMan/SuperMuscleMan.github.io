@@ -8,15 +8,17 @@ summary: "G733 实车实验：悬浮窗故障、私有 Binder、原生语音事�
 icon: "signal"
 status: "实车研究"
 ---
-## 最新版本：V3 RC3
+## 最新版本：V3 RC3（预发布）
 
-[发布说明与文件指纹](https://github.com/SuperMuscleMan/GeelyCarWeChat/blob/main/releases/v3-rc3.md) · [增量构建源码](https://github.com/SuperMuscleMan/GeelyCarWeChat/blob/main/src/rc3/patch_rc2_to_rc3.py)
+**发布时间：2026 年 12 月 13 日 18:07（北京时间）。** 两键最短长按从 1500 ms 缩短至 1350 ms，松开触发，原车短按及停车、登录、音频等检查保持不变。RC2 有实车功能正常反馈；RC3 的 70 项 DEX 模拟测试已通过，尚未实车验收。
 
-RC3 安装包文件名：`wechat_car_L6_V3_RC3.apk`（45,389,477 字节）。
+[GitHub Release](https://github.com/SuperMuscleMan/GeelyCarWeChat/releases/tag/v3.0.0-rc3) · [构建源码下载](https://github.com/SuperMuscleMan/GeelyCarWeChat/releases/download/v3.0.0-rc3/GeelyCarWeChat-v3.0.0-rc3-build-source.zip) · [校验清单](https://github.com/SuperMuscleMan/GeelyCarWeChat/releases/download/v3.0.0-rc3/SHA256SUMS.txt) · [Review](https://github.com/SuperMuscleMan/GeelyCarWeChat/releases/download/v3.0.0-rc3/RC3-Review.txt) · [项目源码](https://github.com/SuperMuscleMan/GeelyCarWeChat)
 
-SHA-256：`49b1e5c840653c99edc272e8c3e7e1b7c9ab7202699b7868090f11a42511c8da`。
+**不提供公开 APK 下载。** 第三方 APK 分发授权未核实。以下指纹用于校验已合法取得的原件，不是下载链接。
 
-**APK 公开下载附件尚未上传。** 原签名安装包已在个人归档保存；上述链接是发布说明和构建源码，不是 APK 直接下载链接。完整生成器及增量补丁均已复现 RC3，70 项 DEX 模拟测试通过。仍仅限停车测试，RC3 尚待实车验收。
+- 原件：`wechat_car_L6_V3_RC3.apk`（45,389,477 字节）
+- SHA-256：`49b1e5c840653c99edc272e8c3e7e1b7c9ab7202699b7868090f11a42511c8da`
+- 安装提示：原 RC3 与 RC2 签名证书一致；自行签名的文件通常不能覆盖安装。只在停车、P 挡、零车速下验证。不宣称支持行车语音，也不把模拟测试当作实车验收。
 
 ## 01 最终效果与边界
 
