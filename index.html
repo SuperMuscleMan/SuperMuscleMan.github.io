@@ -19,7 +19,7 @@ layout: null
 [
 {%- for note in notes -%}
 {%- assign body = note.content | markdownify -%}
-{"id":{{ note.slug | jsonify }},"category":{{ note.category | jsonify }},"date":{{ note.note_date | jsonify }},"title":{{ note.title | jsonify }},"summary":{{ note.summary | jsonify }},"icon":{{ note.icon | jsonify }},"body":{{ body | jsonify | replace: '<', '\u003c' }}}
+{"id":{{ note.slug | jsonify }},"category":{{ note.category | jsonify }},"date":{{ note.note_date | jsonify }},"title":{{ note.title | jsonify }},"summary":{{ note.summary | jsonify }},"icon":{{ note.icon | jsonify }},"status":{{ note.status | jsonify }},"body":{{ body | jsonify | replace: '<', '\u003c' }}}
 {%- unless forloop.last -%},{%- endunless -%}
 {%- endfor -%}
 ]

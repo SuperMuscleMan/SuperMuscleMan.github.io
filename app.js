@@ -13,7 +13,7 @@
     signal:'<rect x="5" y="9" width="37" height="24" rx="5"/><path d="M10 23h7l4-8 4 12 4-7h8"/>',
     note:'<rect x="12" y="6" width="24" height="31" rx="4"/><path d="m17 17 2 2 4-4m2 3h5m-13 8 2 2 4-4m2 3h5"/>'
   };
-  const row = p => '<li><a class="row" href="'+path(p)+'"><span class="icon"><svg viewBox="0 0 48 42" aria-hidden="true">'+art[p.icon]+'</svg></span><span><h3>'+escape(p.title)+'</h3><p>'+escape(p.summary)+'</p></span>'+date(p)+'</a></li>';
+  const row = p => '<li><a class="row" href="'+path(p)+'"><span class="icon"><svg viewBox="0 0 48 42" aria-hidden="true">'+(art[p.icon]||art.note)+'</svg></span><span><h3>'+escape(p.title)+'</h3><p>'+escape(p.summary)+'</p></span>'+date(p)+'</a></li>';
   const trace = '<svg viewBox="0 0 210 78" role="img" aria-label="转速波形示意，非实测"><rect width="210" height="78" rx="15" fill="#eaf1fb"/><path d="M14 20h182M14 39h182M14 58h182M40 12v55m34-55v55m34-55v55m34-55v55m34-55v55" stroke="#d4e2f4" fill="none"/><path d="M14 54h38l4-30 7 8 6-4 7 6 7-9 7 10 7-3 6 5 8-12 8 8 7-3 7 9 8-10 8 7 7-4 5 20h35" stroke="#3b76bd" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function home(){
     const list=posts.map((p,i)=>{
@@ -23,7 +23,7 @@
       const category='<span class="category">'+escape(p.category)+'</span>';
       const headline='<h2>'+escape(p.title)+'</h2>';
       return '<li class="timeline-item'+(main?' is-featured':'')+'"><time datetime="'+escape(p.date)+'">'+stamp+'</time><div class="entry">'+category+(main?
-        '<a class="feature" href="'+path(p)+'"><span>'+headline+'<span class="feature-link">阅读笔记</span></span><span class="trace">'+trace+'</span></a>':
+        '<a class="feature" href="'+path(p)+'"><span>'+headline+'<span class="feature-link">阅读笔记</span></span><span class="trace">'+(p.icon==='gauge'?trace:'<svg viewBox="0 0 210 78" role="img" aria-label="按键事件示意"><rect width="210" height="78" rx="15" fill="#eaf1fb"/><path d="M18 54h35V24h65v30h74" fill="none" stroke="#3b76bd" stroke-width="2.2" stroke-linejoin="round"/><text x="58" y="18" fill="#526a85" font-size="10">DOWN</text><text x="123" y="48" fill="#526a85" font-size="10">UP</text></svg>')+'</span></a>':
         '<a class="timeline-link" href="'+path(p)+'">'+headline+'<p>'+escape(p.summary)+'</p></a>')+'</div></li>';
     }).join('');
     return '<section class="timeline-home" aria-labelledby="timeline-title"><div class="timeline-intro"><h1 id="timeline-title">折腾时间线</h1><p>按时间顺着看，每一步都有来处。</p></div>'+(list?'<ol class="timeline">'+list+'</ol>':'<p class="empty">还没有可显示的笔记。</p>')+'</section>';
@@ -38,7 +38,7 @@
     return '<section class="page"><h1>归档</h1><p class="lede">按主题回看每一次探索。</p><div class="filters" role="group" aria-label="按主题筛选">'+categories.map(c=>'<button type="button" data-filter="'+escape(c)+'" aria-pressed="'+(c===filter)+'">'+escape(c)+'</button>').join('')+'</div>'+years+'</section>';
   }
   function article(p){
-    return '<article class="page"><a class="quiet" href="#/archive">返回归档</a><h1>'+escape(p.title)+'</h1><div class="eyebrow"><strong>'+escape(p.category)+'</strong> · '+date(p)+' · 示例笔记</div><p class="lede">'+escape(p.summary)+'</p><div class="prose">'+p.body+'</div></article>';
+    return '<article class="page"><a class="quiet" href="#/archive">返回归档</a><h1>'+escape(p.title)+'</h1><div class="eyebrow"><strong>'+escape(p.category)+'</strong> · '+date(p)+' · '+escape(p.status||'示例笔记')+'</div><p class="lede">'+escape(p.summary)+'</p><div class="prose">'+p.body+'</div></article>';
   }
   function render(reset=true){
     const route=location.hash.slice(1)||'/';
